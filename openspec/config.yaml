@@ -1,0 +1,52 @@
+schema: spec-driven
+
+context: |
+  Language: pt-BR
+  All artifacts must be written in pt-BR.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Produto: englinow. Notícias do dia (mundo, Brasil, política, curiosidades, acidentes) reescritas
+  pela IA em inglês nos níveis A2/B1/B2, com áudio. Projeto de estudo e portfólio (AI Engineer),
+  que pode ganhar público. Marca: cores #1A1A4B / #4259F8 / #F2B63A, fonte Fredoka.
+
+  Restrições: custo zero (só o domínio é pago); o mais simples possível; sem servidor 24h.
+  GitHub Actions (repo público, cron 1x/dia) roda tudo; o site estático vai para o Cloudflare Pages
+  pela branch `site` (force-push de 1 commit). Sem banco: o estado fica em JSON versionado no git.
+  Monólito modular, sem microsserviços nem Kubernetes.
+
+  Módulos:
+  - /pipeline: Java 21 + Spring Boot sem web. Coleta RSS, máquina de estados, retry, idempotência,
+    dono único do estado, export do conteúdo.
+  - /ai-service: Python (uv, FastAPI, Pydantic, PydanticAI, spaCy, Kokoro TTS, pytest). Toda a IA.
+    O Java chama por HTTP (contrato OpenAPI); sobe como container durante o job.
+  - /web: Angular 22 com componentes próprios (sem PrimeNG), tokens CSS, pré-render (SSG) por
+    notícia, nível preferido no localStorage. Node 24 (.nvmrc).
+
+  Contrato Java→Angular: content/index.json e content/news/{slug}.json.
+  Código e JSON usam só A2/B1/B2; na UI: "Beginner · A2", "Intermediate · B1", "Advanced · B2".
+  Coleta só título + chamada + link (nunca a matéria inteira); a IA escreve texto original a partir
+  dos fatos e linka as fontes. Temas sensíveis: tom neutro, sem nome de vítima.
+  LLM: nunca depender de um único free tier; prompts versionados em arquivos no git.
+  Decisões em /docs/adr. Os resultados dos spikes estão em /spikes/*/README.md.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
