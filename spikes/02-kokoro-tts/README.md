@@ -35,7 +35,7 @@ Run [48986507886](https://github.com/eduardofabrii/englinow/actions/runs/4898650
 
 - Carga do modelo: 6.8 s. 3 níveis em ~65 s (cerca de 4x mais lento que o M4), ou seja, ~11 min para 10 notícias/dia.
 - Job inteiro em 2.5 min, contando apt (26 s) e as dependências do uv sem cache.
-- **Conclusão:** cabe com folga no Actions grátis (repositório público, sem limite de minutos; job limitado a 6 h). Os MP3 são idênticos byte a byte aos do Mac.
+- **Conclusão:** cabe com folga no Actions grátis (repositório público, sem limite de minutos; job limitado a 6 h). Os MP3 têm o mesmo tamanho dos gerados no Mac.
 
 ## Achados para as specs
 
