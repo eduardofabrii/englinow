@@ -25,7 +25,17 @@ No Actions: workflow manual `.github/workflows/spike-kokoro.yml` (envia os MP3 c
 
 ### GitHub Actions (ubuntu-latest, 4 vCPU)
 
-Pendente: precisa do repositório no GitHub. O esperado é ser 3 a 5 vezes mais lento que o M4, ainda bem abaixo de 30 min.
+Run [48986507886](https://github.com/eduardofabrii/englinow/actions/runs/48986507886), x86_64, 4 CPUs, 2026-12-12:
+
+| Nível | Áudio | Geração | RTF |
+|---|---|---|---|
+| A2 | 26.4 s | 14.8 s | 0.56 |
+| B1 | 41.6 s | 22.3 s | 0.54 |
+| B2 | 51.3 s | 27.6 s | 0.54 |
+
+- Carga do modelo: 6.8 s. 3 níveis em ~65 s (cerca de 4x mais lento que o M4), ou seja, ~11 min para 10 notícias/dia.
+- Job inteiro em 2.5 min, contando apt (26 s) e as dependências do uv sem cache.
+- **Conclusão:** cabe com folga no Actions grátis (repositório público, sem limite de minutos; job limitado a 6 h). Os MP3 são idênticos byte a byte aos do Mac.
 
 ## Achados para as specs
 
