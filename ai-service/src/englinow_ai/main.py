@@ -30,6 +30,7 @@ def health() -> dict[str, str]:
 
 @app.post("/v1/rewrite")
 def rewrite(req: RewriteRequest) -> RewriteResponse:
+    raise RuntimeError("quebrado de propósito (tarefa 4.3)")
     # shortcut: texto de exemplo sem LLM; a change ai-generate troca por PydanticAI
     facts = " ".join(req.facts)
     return RewriteResponse(levels=Levels(
