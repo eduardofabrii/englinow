@@ -1,6 +1,7 @@
 package com.englinow.pipeline;
 
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import org.springframework.boot.CommandLineRunner;
@@ -28,12 +29,23 @@ public class DailyRun implements CommandLineRunner {
         List<String> facts = List.of("The englinow website was published for the first time.",
                 "It will show daily news in English at three levels.");
         var levels = ai.rewrite(title, facts);
-        var news = new ContentExporter.News(ContentExporter.slug(now, title), title, now, now,
-                List.of(new ContentExporter.Source("englinow", "https://github.com/eduardofabrii/englinow")),
-                Map.of("A2", new ContentExporter.Level(levels.a2()),
-                        "B1", new ContentExporter.Level(levels.b1()),
-                        "B2", new ContentExporter.Level(levels.b2())));
+        var vocabulary = List.of(
+                new ContentExporter.Word("publish", "to make something ready for people to see", "publicar"),
+                new ContentExporter.Word("daily", "every day", "diário"));
+        var news = new ContentExporter.News(ContentExporter.slug(now, title), title,
+                "The englinow website is online and will show daily news in English at three levels.",
+                "curiosities", false, now, now,
+                List.of(new ContentExporter.Source("englinow", "https://github.com/eduardofabrii/englinow")), null,
+                Map.of("A2", level(levels.a2(), vocabulary),
+                        "B1", level(levels.b1(), vocabulary),
+                        "B2", level(levels.b2(), vocabulary)));
         exporter.export(List.of(news));
         System.out.println("Exportado: " + news.slug());
+    }
+
+    /** O ai-service devolve um texto só; o contrato pede parágrafos (separados por linha em branco). */
+    static ContentExporter.Level level(String text, List<ContentExporter.Word> vocabulary) {
+        var paragraphs = Arrays.stream(text.split("\\n\\s*\\n")).map(String::strip).filter(p -> !p.isEmpty()).toList();
+        return new ContentExporter.Level(paragraphs, null, vocabulary);
     }
 }

@@ -3,9 +3,7 @@ import { httpResource } from '@angular/common/http';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-type Level = { text: string; audio: string };
-type News = { slug: string; title: string; levels: Record<'A2' | 'B1' | 'B2', Level> };
-type Index = { news: { slug: string; title: string }[] };
+import type { Index, News } from './content';
 
 @Component({
   imports: [RouterLink],
@@ -28,8 +26,12 @@ export class Home {
     <a routerLink="/">← home</a>
     @if (news.value(); as n) {
       <h1>{{ n.title }}</h1>
-      <p>{{ n.levels.B1.text }}</p>
-      <audio controls preload="none" [src]="n.levels.B1.audio"></audio>
+      @for (p of n.levels.B1.paragraphs; track $index) {
+        <p>{{ p }}</p>
+      }
+      @if (n.levels.B1.audio; as audio) {
+        <audio controls preload="none" [src]="audio"></audio>
+      }
     }
   `,
 })
@@ -43,7 +45,7 @@ export class NewsPage {
       const n = this.news.value();
       if (!n) return;
       title.setTitle(`${n.title} · englinow`);
-      meta.updateTag({ name: 'description', content: n.levels.A2.text.slice(0, 150) });
+      meta.updateTag({ name: 'description', content: n.summary });
     });
   }
 }

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T09:05:00Z",
+  "news": [
+    {
+      "slug": "2026-12-19-giant-pumpkin-wins-state-fair",
+      "title": "Giant pumpkin wins state fair",
+      "summary": "A farmer won a state fair with a pumpkin that weighs more than 1,000 kilos.",
+      "category": "curiosities",
+      "publishedAt": "2026-12-19T09:00:00Z",
+      "image": {
+        "url": "https://example.org/photos/pumpkin.jpg",
+        "alt": "A very large orange pumpkin on a wooden platform at a fair",
+        "author": "Example Photographer",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "pageUrl": "https://example.org/photos/pumpkin",
+        "kind": "illustrative"
+      }
+    }
+  ]
+}

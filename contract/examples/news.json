@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "slug": "2026-12-19-giant-pumpkin-wins-state-fair",
+  "title": "Giant pumpkin wins state fair",
+  "summary": "A farmer won a state fair with a pumpkin that weighs more than 1,000 kilos.",
+  "category": "curiosities",
+  "sensitive": false,
+  "publishedAt": "2026-12-19T09:00:00Z",
+  "updatedAt": "2026-12-19T09:00:00Z",
+  "sources": [
+    {
+      "name": "Example News",
+      "url": "https://example.org/news/pumpkin"
+    },
+    {
+      "name": "Example Daily",
+      "url": "https://example.org/daily/pumpkin"
+    }
+  ],
+  "image": {
+    "url": "https://example.org/photos/pumpkin.jpg",
+    "alt": "A very large orange pumpkin on a wooden platform at a fair",
+    "author": "Example Photographer",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pageUrl": "https://example.org/photos/pumpkin",
+    "kind": "illustrative"
+  },
+  "levels": {
+    "A2": {
+      "paragraphs": [
+        "A farmer has a very big pumpkin.",
+        "It weighs more than 1,000 kilos. It won a prize at a fair."
+      ],
+      "audio": "/audio/2026-12-19-giant-pumpkin-wins-state-fair/A2.mp3",
+      "vocabulary": [
+        {
+          "term": "weigh",
+          "definition": "to be heavy by a number of kilos",
+          "translation": "pesar"
+        },
+        {
+          "term": "prize",
+          "definition": "something you get when you win",
+          "translation": "prêmio"
+        }
+      ]
+    },
+    "B1": {
+      "paragraphs": [
+        "A farmer won first prize at a state fair with a pumpkin that weighs more than 1,000 kilos.",
+        "He said he grew it for five months and watered it every day."
+      ],
+      "audio": "/audio/2026-12-19-giant-pumpkin-wins-state-fair/B1.mp3",
+      "vocabulary": [
+        {
+          "term": "grow",
+          "definition": "to make a plant get bigger",
+          "translation": "cultivar"
+        },
+        {
+          "term": "fair",
+          "definition": "a big outdoor event with shows and contests",
+          "translation": "feira"
+        }
+      ]
+    },
+    "B2": {
+      "paragraphs": [
+        "A pumpkin weighing over 1,000 kilos earned its grower first prize at this year's state fair.",
+        "The farmer, who spent five months tending the plant, said the record was the result of careful daily watering."
+      ],
+      "audio": "/audio/2026-12-19-giant-pumpkin-wins-state-fair/B2.mp3",
+      "vocabulary": [
+        {
+          "term": "tend",
+          "definition": "to take care of something",
+          "translation": "cuidar de"
+        },
+        {
+          "term": "earn",
+          "definition": "to get something because of what you did",
+          "translation": "conquistar"
+        }
+      ]
+    }
+  }
+}

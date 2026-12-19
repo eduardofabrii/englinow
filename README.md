@@ -9,6 +9,7 @@ Projeto de estudo e portfólio, com custo zero: um job diário no GitHub Actions
 | [`pipeline/`](pipeline/) | coleta, estado, orquestração e export do conteúdo | Java 21, Spring Boot 4 (sem web), Maven |
 | [`ai-service/`](ai-service/) | toda a IA (reescrita por nível, validação, TTS) | Python 3.12, FastAPI, uv |
 | [`web/`](web/) | site estático, uma página pré-renderizada por notícia | Angular 22, Node 24 |
+| [`contract/`](contract/) | formato do conteúdo que o pipeline grava e o site lê (JSON Schema + exemplos) | JSON Schema 2020-12 |
 | [`spikes/`](spikes/) | experimentos que embasaram as decisões | |
 
 ## Rodar localmente
