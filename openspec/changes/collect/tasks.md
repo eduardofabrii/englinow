@@ -11,4 +11,4 @@
 
 ## 3. Produção
 
-- [ ] 3.1 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde e que o log mostra itens de todos os feeds, incluindo os 2 do Google News (se algum vier zerado ou bloqueado, registrar no README do spike 01 e abrir a decisão)
+- [x] 3.1 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde e que o log mostra itens de todos os feeds, incluindo os 2 do Google News (se algum vier zerado ou bloqueado, registrar no README do spike 01 e abrir a decisão)
