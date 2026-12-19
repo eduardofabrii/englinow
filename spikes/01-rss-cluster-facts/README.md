@@ -25,6 +25,26 @@ Sem chave, roda até o ranking. O relatório JSON fica em `out/` (no .gitignore)
 - Um feed do Google News falhou uma vez com XML inválido e voltou na execução seguinte: a coleta precisa de retry e não pode falhar inteira por um feed.
 - Resumo do Google News só repete títulos relacionados: usar só o título.
 
+## Extração de fatos (2026-12-19, `gemini-3.5-flash-lite`, 5 primeiros grupos)
+
+- Duas rodadas, ~1 min cada. Na 1ª, **0 de 5** passaram no corte (3+ fatos com 2+ veículos). Na 2ª, com o prompt pedindo para juntar a mesma afirmação de veículos diferentes num fato só, **1 de 5** passou (militar dos EUA e as apostas sobre Maduro).
+- **Juntar afirmações iguais é obrigatório.** Sem isso, "Mangione condenado a 35 anos" saiu em 2 fatos com fontes divididas. Com o prompt novo, saiu 1 fato com os 4 veículos.
+- **O corte de 3 fatos confirmados é rígido demais para RSS.** Cada veículo dá só título e uma frase, então quase nunca 3 afirmações diferentes aparecem em 2 veículos. Exemplo: Mangione tem 4 veículos e 1 fato confirmado por todos, mas foi descartado.
+- **Grupos ainda misturam eventos.** "Acidentes" juntou 5 acidentes de estados diferentes, e "enchentes no Equador" puxou Peru e Paraguai. O prompt manda ignorar outro evento, mas o modelo listou mesmo assim.
+- **O modelo nem sempre segue o idioma:** no grupo do militar, os fatos saíram em português mesmo com o prompt pedindo inglês.
+- **"Sem nome de vítima" não foi respeitado:** o nome da vítima (Brian Thompson) apareceu nos fatos. Precisa de checagem no validate, não só no prompt.
+
+## Corte novo (decidido em 2026-12-19): corte B
+
+- Rodada com `TOP=10` e três cortes simulados sobre os mesmos fatos:
+  - **atual** (3+ fatos confirmados): manteve **1 de 10**;
+  - **B** (o fato principal com 2+ veículos e 3+ fatos com fonte): manteve **7 de 10**;
+  - **C** (2+ fatos confirmados): manteve **5 de 10**. Perdeu Mangione e o militar, que são notícias sólidas.
+- Nas 7 que o B manteve, o fato confirmado sempre foi o da manchete. Os fatos com 1 fonte entram no texto atribuídos ("according to BBC…").
+- Foram descartadas um grupo misturado (Congresso com limite de Pix), um perfil sem fato do dia (Medina contra Ewing) e um falso negativo (Trump e Taiwan: a mesma afirmação não foi juntada).
+- O corte está em `keep()`, com asserts. "Principal" quer dizer por enquanto qualquer fato confirmado. Se um eval mostrar que não basta, o LLM passa a marcar o fato principal.
+- Curiosidades com 1 fonte (aceitas no ranking) ficam fora deste corte.
+
 ## Pendente
 
-- Extração de fatos com LLM (Gemini Flash-Lite ou Groq) nos 5 primeiros grupos e o corte, que depende da chave no `.env`.
+- Testar o filtro de grupo misturado (ou um corte de SIM mais alto só para acidentes e tempo).

@@ -107,10 +107,18 @@ class Facts(BaseModel):
 
 
 INSTRUCTIONS = """You receive headlines and short summaries from several news outlets about the same story.
-List the atomic factual claims (who, what, where, when, numbers) as short English sentences.
+List the atomic factual claims (who, what, where, when, numbers) as short English sentences, even if the items are in Portuguese.
 Use ONLY what the items say; never add outside knowledge or guesses.
+Each claim appears ONCE: if several outlets say the same thing in different words, merge it into one claim and list all of them.
 For each claim, list the exact outlet names (as given) whose item states it.
+Ignore items about a different event than the main story.
 Do not include victims' names."""
+
+
+def keep(facts: Facts, real_sources: set[str]) -> bool:
+    """Corte B: o fato principal com 2+ veículos e 3+ fatos com fonte real (os de 1 fonte entram atribuídos).
+    shortcut: "principal" = qualquer fato confirmado (no spike sempre foi o da manchete); marcar pelo LLM se um eval mostrar o contrário."""
+    return len(confirmed(facts, real_sources)) >= 1 and sum(1 for f in facts.facts if set(f.sources) & real_sources) >= 3
 
 
 def confirmed(facts: Facts, real_sources: set[str]) -> list[Fact]:
@@ -122,7 +130,7 @@ def llm_model() -> str | None:
     if m := os.getenv("LLM_MODEL"):
         return m
     if os.getenv("GEMINI_API_KEY"):
-        return "google-gla:gemini-2.5-flash-lite"
+        return "google:gemini-3.5-flash-lite"
     if os.getenv("GROQ_API_KEY"):
         return "groq:llama-3.3-70b-versatile"
     return None
@@ -142,13 +150,18 @@ def extract(groups: list[list[dict]], model: str) -> list[dict]:
             "sources": sorted({i["source"] for i in g}),
             "facts": [f.model_dump() for f in facts.facts],
             "confirmed": len(ok),
-            "kept": len(ok) >= 3,  # corte do plano: < ~3 fatos com 2+ fontes descarta
+            "kept": keep(facts, {i["source"] for i in g}),
         })
     return results
 
 
 def main() -> None:
     assert len(confirmed(Facts(facts=[Fact(text="x", sources=["A", "B"]), Fact(text="y", sources=["A", "Z"])]), {"A", "B"})) == 1
+
+    three = [Fact(text=t, sources=["A"]) for t in "xyz"]
+    assert keep(Facts(facts=[Fact(text="w", sources=["A", "B"]), *three[:2]]), {"A", "B"})
+    assert not keep(Facts(facts=three), {"A", "B"})  # nenhum confirmado
+    assert not keep(Facts(facts=[Fact(text="w", sources=["A", "B"]), Fact(text="v", sources=["Z"])]), {"A", "B"})  # fonte inventada não conta
 
     print("Coletando RSS (últimas 24h)...")
     items = collect()
