@@ -45,6 +45,15 @@ Sem chave, roda até o ranking. O relatório JSON fica em `out/` (no .gitignore)
 - O corte está em `keep()`, com asserts. "Principal" quer dizer por enquanto qualquer fato confirmado. Se um eval mostrar que não basta, o LLM passa a marcar o fato principal.
 - Curiosidades com 1 fonte (aceitas no ranking) ficam fora deste corte.
 
+## Categoria por similaridade (2026-12-19, change cluster-rank)
+
+- Os itens dos 30 primeiros grupos de `out/2026-12-19_1249.json` foram agrupados de novo pelo `/v1/cluster` do ai-service, com a categoria dada pela descrição mais próxima (`ai-service/src/englinow_ai/categories.json`).
+- **8 de 10 categorias certas no top 10** desse dia.
+- **Mas, no dia real da primeira execução do pipeline (2026-12-19 à noite, 376 itens), só 6 de 10 saíram certas**, abaixo do mínimo de 7: STF e Moraes saíram como `world` (o certo é `politics`), deportação de somalis nos EUA como `brazil` e a venda de uma unidade da Raízen como `politics`. Notícias de Judiciário e de economia confundem as descrições.
+- **Decisão (regra da change cluster-rank):** a categoria por similaridade fica só para as cotas do ranking, que toleram erro. A categoria publicada passa a vir do LLM na change `extract-facts`, que já lê cada notícia.
+- Os 2 erros são lacunas da lista de categorias, não do método. Futebol (Mourinho e Endrick) caiu em `brazil`, porque não existe esporte. Um julgamento nos EUA (Mangione) caiu em `accidents`, porque não existe crime. Se isso se repetir, vale decidir se esporte e crime viram categorias.
+- Os grupos misturados continuam (turismo com bilheteria do Brasileirão, e acidentes em estados diferentes). Isso é um não-objetivo da cluster-rank.
+
 ## Pendente
 
 - Testar o filtro de grupo misturado (ou um corte de SIM mais alto só para acidentes e tempo).

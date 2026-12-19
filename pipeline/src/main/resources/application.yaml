@@ -27,3 +27,11 @@ englinow:
     - { name: BBC Brasil, aliases: [bbc news brasil] }
     - { name: BBC World, aliases: [bbc, bbc news] }
     - { name: The Guardian World, aliases: [the guardian] }
+  # Antes do agrupamento (cluster-rank): colunas de opinião pelo link e loterias pelo título.
+  filter:
+    links: [/colunas/, /coluna/, /blogs/, /blog/, /opiniao/]
+    title-words: [mega-sena, lotofácil, lotofacil, quina, lotomania, timemania, dupla sena, loteria]
+  rank:
+    sim: 0.6
+    size: 10
+    quota: { world: 3, brazil: 3, politics: 2, accidents: 1, curiosities: 1 }

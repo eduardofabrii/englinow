@@ -1,0 +1,22 @@
+{
+  "world": [
+    "International news: wars, foreign governments, diplomacy and events in other countries.",
+    "Notícias internacionais: guerras, governos estrangeiros, diplomacia e acontecimentos em outros países."
+  ],
+  "brazil": [
+    "News from Brazil: economy, cities, states, health, education, weather and society in Brazil.",
+    "Notícias do Brasil: economia, cidades, estados, saúde, educação, clima e sociedade no Brasil."
+  ],
+  "politics": [
+    "Politics: elections, congress, president, ministers, parties, laws and government decisions.",
+    "Política: eleições, Congresso, presidente, ministros, partidos, leis e decisões do governo."
+  ],
+  "curiosities": [
+    "Curious and unusual stories: animals, science discoveries, records, culture and fun facts.",
+    "Curiosidades: histórias inusitadas, animais, descobertas da ciência, recordes, cultura."
+  ],
+  "accidents": [
+    "Accidents and disasters: crashes, fires, explosions, floods, collapses, injured and dead.",
+    "Acidentes e tragédias: batidas, incêndios, explosões, enchentes, desabamentos, feridos e mortos."
+  ]
+}

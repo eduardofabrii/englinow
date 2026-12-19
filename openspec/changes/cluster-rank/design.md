@@ -42,7 +42,7 @@ O `pyproject.toml` aponta o `torch` para o índice de CPU do PyTorch, pelo `tool
 
 ## Risks / Trade-offs
 
-- [Categoria por similaridade pode errar bastante] → A tarefa 2.4 mede contra um dia real do spike 01. Abaixo de 7 de 10 certas no top 10, a categoria passa a vir do LLM na `extract-facts`.
+- [Categoria por similaridade pode errar bastante] → Medido: 8 de 10 num dia do spike 01, mas 6 de 10 no dia da primeira execução real (Judiciário e economia confundem). Pela regra desta change, a categoria publicada passa a vir do LLM na `extract-facts`; a daqui serve só para as cotas do ranking.
 - [O build da imagem fica lento sem cache] → O cache do GitHub Actions guarda as camadas por até 7 dias sem uso. O primeiro build e os que vierem depois de mudar as dependências levam alguns minutos, ainda dentro do limite de 30 min do job.
 - [Grupos misturados no topo] → É um não-objetivo aqui, e o log do `DailyRun` mostra os títulos de cada grupo, então dá para acompanhar.
 

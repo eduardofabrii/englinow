@@ -36,4 +36,23 @@ class AiClientTest {
 
         assertThatThrownBy(() -> client.rewrite("T", List.of("f"))).isInstanceOf(RestClientException.class);
     }
+
+    @Test
+    void clusterMapsIdsBackToItems() {
+        var a = new SourceItem("A", "sa", "G1", "l1", null, "G1");
+        var b = new SourceItem("B", "", "BBC World", "l2", null, "BBC World");
+        server.expect(requestTo("http://ai/v1/cluster"))
+                .andExpect(content().json("{\"items\":[{\"id\":0,\"title\":\"A\",\"summary\":\"sa\"},{\"id\":1,\"title\":\"B\",\"summary\":\"\"}],\"sim\":0.6}"))
+                .andRespond(withSuccess("{\"groups\":[{\"ids\":[1,0],\"category\":\"world\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.cluster(List.of(a, b), 0.6)).containsExactly(new Story("world", List.of(b, a)));
+    }
+
+    @Test
+    void clusterFailsWhenTheServiceFails() {
+        server.expect(requestTo("http://ai/v1/cluster")).andRespond(withServerError());
+
+        assertThatThrownBy(() -> client.cluster(List.of(new SourceItem("A", "", "G1", "l", null, "G1")), 0.6))
+                .isInstanceOf(RestClientException.class);
+    }
 }

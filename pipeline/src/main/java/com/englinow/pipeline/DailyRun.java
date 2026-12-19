@@ -4,6 +4,9 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -13,12 +16,18 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "englinow.run", havingValue = "true", matchIfMissing = true)
 public class DailyRun implements CommandLineRunner {
 
+    private static final Logger log = LoggerFactory.getLogger(DailyRun.class);
+
     private final RssCollector collector;
+    private final Ranker ranker;
+    private final RankProperties rankProps;
     private final AiClient ai;
     private final ContentExporter exporter;
 
-    public DailyRun(RssCollector collector, AiClient ai, ContentExporter exporter) {
+    public DailyRun(RssCollector collector, Ranker ranker, RankProperties rankProps, AiClient ai, ContentExporter exporter) {
         this.collector = collector;
+        this.ranker = ranker;
+        this.rankProps = rankProps;
         this.ai = ai;
         this.exporter = exporter;
     }
@@ -26,7 +35,15 @@ public class DailyRun implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         Instant now = Instant.now();
-        collector.collect(now); // o log mostra a contagem por feed
+        var items = ranker.filter(collector.collect(now));
+        var stories = ranker.rank(ai.cluster(items, rankProps.rank().sim()));
+        log.info("Notícias do dia ({} itens depois do filtro):", items.size());
+        for (int i = 0; i < stories.size(); i++) {
+            var s = stories.get(i);
+            log.info("{}. [{}] {} veículos ({}): {}", i + 1, s.category(), s.sourceCount(),
+                    s.items().stream().map(SourceItem::source).distinct().collect(Collectors.joining(", ")),
+                    s.items().stream().map(SourceItem::title).limit(3).collect(Collectors.joining(" | ")));
+        }
         // shortcut: notícia fixa; as changes cluster/rank e ai-generate trocam pelos itens coletados
 
         String title = "englinow is live";

@@ -5,6 +5,9 @@ description = "Serviço de IA do englinow"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.168.0",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
     "uvicorn[standard]>=0.56.0",
 ]
 
@@ -17,3 +20,12 @@ dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]
+
+# PyTorch só de CPU no Linux (a imagem não precisa de CUDA); no Mac o PyPI já é CPU.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
