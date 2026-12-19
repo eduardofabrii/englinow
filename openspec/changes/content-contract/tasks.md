@@ -18,4 +18,4 @@
 ## 4. Fechamento
 
 - [x] 4.1 Apontar o `/contract` no README; verificar o link
-- [ ] 4.2 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde e que o `news/{slug}.json` publicado na branch `site` passa no schema
+- [x] 4.2 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde e que o `news/{slug}.json` publicado na branch `site` passa no schema
