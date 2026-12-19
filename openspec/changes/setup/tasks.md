@@ -26,7 +26,7 @@
 ## 5. Documentação
 
 - [x] 5.1 Escrever `docs/adr/0001-arquitetura.md` (monólito modular, Actions + Pages, Java + Python + Angular) e `docs/adr/0002-sem-banco.md`; verificar que os links do README apontam para eles
-- [ ] 5.2 Escrever o `README.md` da raiz com o que é o projeto e como rodar cada módulo localmente; verificar seguindo os passos do zero
+- [x] 5.2 Escrever o `README.md` da raiz com o que é o projeto e como rodar cada módulo localmente; verificar seguindo os passos do zero
 
 ## 6. Publicação (manual, pelo dono)
 
