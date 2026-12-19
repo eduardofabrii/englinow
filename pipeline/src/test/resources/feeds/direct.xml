@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Folha</title>
+<item><title>Governo anuncia &amp; detalha pacote</title><link>https://example.org/1</link>
+<description><![CDATA[<p>O governo <b>anunciou</b> hoje   o pacote &amp; os detalhes.</p>]]></description>
+<pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate></item>
+<item><title>Notícia velha</title><link>https://example.org/2</link><description>x</description>
+<pubDate>Fri, 18 Dec 2026 03:00:00 GMT</pubDate></item>
+<item><title>Sem data</title><link>https://example.org/3</link><description>y</description></item>
+<item><title>EXPLOSÃO NA SÉRVIA</title><link>https://example.org/4</link><description>z</description>
+<pubDate>Sat, 19 Dec 2026 07:00:00 GMT</pubDate></item>
+</channel></rss>

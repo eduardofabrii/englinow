@@ -1,0 +1,29 @@
+spring:
+  application.name: pipeline
+  main:
+    web-application-type: none
+    banner-mode: "off"
+
+englinow:
+  ai-url: http://localhost:8000
+  content-dir: ../web/public/content
+  # Coleta (spike 01). O Google News traz vários veículos num feed só (elemento <source>).
+  feeds:
+    - { name: Google News BR, google-news: true, url: "https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419" }
+    - { name: Google News World, google-news: true, url: "https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGx1YlY4U0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419" }
+    - { name: G1, url: "https://g1.globo.com/rss/g1/" }
+    - { name: Folha, url: "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml" }
+    - { name: BBC Brasil, url: "https://feeds.bbci.co.uk/portuguese/rss.xml" }
+    - { name: Agência Brasil, url: "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml" }
+    - { name: CNN Brasil, url: "https://www.cnnbrasil.com.br/feed/" }
+    - { name: BBC World, url: "https://feeds.bbci.co.uk/news/world/rss.xml" }
+    - { name: The Guardian World, url: "https://www.theguardian.com/world/rss" }
+  # Nome canônico de cada veículo e os outros nomes com que ele aparece (comparados em minúsculas).
+  sources:
+    - { name: Folha, aliases: [folha de s.paulo] }
+    - { name: G1, aliases: [g1] }
+    - { name: O Globo, aliases: [o globo] }
+    - { name: CNN Brasil, aliases: [cnn brasil] }
+    - { name: BBC Brasil, aliases: [bbc news brasil] }
+    - { name: BBC World, aliases: [bbc, bbc news] }
+    - { name: The Guardian World, aliases: [the guardian] }

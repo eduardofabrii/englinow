@@ -13,18 +13,22 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "englinow.run", havingValue = "true", matchIfMissing = true)
 public class DailyRun implements CommandLineRunner {
 
+    private final RssCollector collector;
     private final AiClient ai;
     private final ContentExporter exporter;
 
-    public DailyRun(AiClient ai, ContentExporter exporter) {
+    public DailyRun(RssCollector collector, AiClient ai, ContentExporter exporter) {
+        this.collector = collector;
         this.ai = ai;
         this.exporter = exporter;
     }
 
     @Override
     public void run(String... args) throws Exception {
-        // shortcut: notícia fixa; a change collect troca pelos itens do RSS
         Instant now = Instant.now();
+        collector.collect(now); // o log mostra a contagem por feed
+        // shortcut: notícia fixa; as changes cluster/rank e ai-generate trocam pelos itens coletados
+
         String title = "englinow is live";
         List<String> facts = List.of("The englinow website was published for the first time.",
                 "It will show daily news in English at three levels.");

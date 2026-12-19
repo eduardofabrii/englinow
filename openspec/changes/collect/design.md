@@ -22,7 +22,7 @@ Pela arquitetura (`CONTEXTO.md`), a coleta é do `/pipeline` em Java. O agrupame
 - Alternativa: ler o XML com a API do JDK. São poucas linhas para o RSS 2.0, mas as datas (RFC 822 com variações) e o RSS 0.91 da Folha dariam mais código e mais casos para testar.
 
 ### D2. Feeds e aliases na configuração
-`application.yaml` traz `englinow.feeds` (nome, URL e se é Google News) e `englinow.source-aliases` (nome em minúsculas → nome canônico), lidos com `@ConfigurationProperties`. Os valores iniciais são os do spike 01.
+`application.yaml` traz `englinow.feeds` (nome, URL e se é Google News) e `englinow.sources` (nome canônico de cada veículo e a lista dos outros nomes dele, comparados em minúsculas; uma lista em vez de um mapa porque as chaves teriam pontos e espaços), lidos com `@ConfigurationProperties`. Os valores iniciais são os do spike 01.
 - Alternativa: deixar a lista no código. Mudar um feed exigiria mexer em Java e nos testes.
 
 ### D3. Regras de limpeza, iguais às do spike
