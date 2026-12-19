@@ -3,7 +3,7 @@
 - [x] 1.1 Criar `/ai-service` com `uv init` (Python 3.12), FastAPI, uvicorn e pytest; verificar que `uv run pytest` roda (mesmo sem testes)
 - [x] 1.2 Implementar `GET /health` e `POST /v1/rewrite` (entrada: título + fatos; saída: textos A2/B1/B2 de exemplo, 422 sem título ou fatos); verificar com testes pytest para o caso feliz e para o 422
 - [x] 1.3 Versionar `ai-service/openapi.json` e um teste que falha se ele divergir do gerado pelo app; verificar que o teste quebra ao mudar um campo
-- [ ] 1.4 Criar o Dockerfile; verificar com `docker build` + `docker run` + `curl localhost:8000/health` respondendo 200
+- [x] 1.4 Criar o Dockerfile; verificar com `docker build` + `docker run` + `curl localhost:8000/health` respondendo 200
 
 ## 2. pipeline (Java)
 
@@ -19,9 +19,9 @@
 
 ## 4. Workflow diário
 
-- [ ] 4.1 Criar `.github/workflows/daily.yml` (cron `0 9 * * *` + `workflow_dispatch`): sobe o container, espera o `/health` (60 s), roda o pipeline e o build do web; verificar com uma execução manual verde
-- [ ] 4.2 Adicionar a publicação por force-push do `dist/web/browser` na branch `site`; verificar que, depois de 2 execuções, a `site` tem exatamente 1 commit
-- [ ] 4.3 Verificar o caminho de falha: com o ai-service quebrado de propósito numa branch, o job fica vermelho e a `site` não muda
+- [x] 4.1 Criar `.github/workflows/daily.yml` (cron `0 9 * * *` + `workflow_dispatch`): sobe o container, espera o `/health` (60 s), roda o pipeline e o build do web; verificar com uma execução manual verde
+- [x] 4.2 Adicionar a publicação por force-push do `dist/web/browser` na branch `site`; verificar que, depois de 2 execuções, a `site` tem exatamente 1 commit
+- [x] 4.3 Verificar o caminho de falha: com o ai-service quebrado de propósito numa branch, o job fica vermelho e a `site` não muda
 
 ## 5. Documentação
 
