@@ -1,8 +1,8 @@
 ## 1. Imagem do ai-service
 
 - [x] 1.1 Adicionar `sentence-transformers` e `scikit-learn`, com o `torch` vindo do índice de CPU do PyTorch (`tool.uv.sources`); verificar com `uv lock` que não entra nenhum pacote `nvidia-*`
-- [ ] 1.2 Baixar o modelo numa camada própria do Dockerfile; verificar com `docker build` (ou no Actions) que a imagem sobe e responde ao `/health` sem acesso à internet para o modelo
-- [ ] 1.3 Trocar o build da imagem no `daily.yml` por `docker/build-push-action` com `cache-from/cache-to: type=gha` e `load: true`; verificar que a segunda execução reaproveita as camadas e leva menos tempo no passo de build
+- [x] 1.2 Baixar o modelo numa camada própria do Dockerfile; verificar com `docker build` (ou no Actions) que a imagem sobe e responde ao `/health` sem acesso à internet para o modelo
+- [x] 1.3 Trocar o build da imagem no `daily.yml` por `docker/build-push-action` com `cache-from/cache-to: type=gha` e `load: true`; verificar que a segunda execução reaproveita as camadas e leva menos tempo no passo de build
 
 ## 2. Agrupamento (ai-service)
 
@@ -20,4 +20,4 @@
 
 ## 4. Produção
 
-- [ ] 4.1 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde, que o log mostra as notícias do dia e anotar o tempo do build da imagem e do agrupamento
+- [x] 4.1 Rodar o daily pelo `workflow_dispatch`; verificar que fica verde, que o log mostra as notícias do dia e anotar o tempo do build da imagem e do agrupamento. Medido: build de 4m38s sem cache e 56 s com cache, `/health` em 8 s com o modelo offline, pipeline (coleta + agrupamento) em ~30 s
