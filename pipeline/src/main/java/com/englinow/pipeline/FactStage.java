@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpServerErrorException;
 
 /** Fatos de cada notícia do ranking (ai-service) e o corte B. Uma notícia que falha não derruba as outras. */
 @Component
@@ -32,6 +33,12 @@ public class FactStage {
             try {
                 facts = ai.facts(story);
             } catch (RuntimeException e) {
+                // shortcut: sem chave de LLM (503) a etapa é pulada, porque o site ainda publica a notícia fixa;
+                // quando a ai-generate depender dos fatos, voltar a falhar aqui.
+                if (e instanceof HttpServerErrorException h && h.getStatusCode().value() == 503) {
+                    log.warn("Sem chave de LLM no ai-service: extração de fatos pulada");
+                    return List.of();
+                }
                 failed++;
                 log.warn("Fatos com falha: {} ({})", headline, e.getMessage());
                 continue;

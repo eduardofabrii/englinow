@@ -17,3 +17,4 @@
 
 - [ ] 3.1 **Dono:** criar o secret `GEMINI_API_KEY` no repositório (Settings → Secrets and variables → Actions)
 - [ ] 3.2 Passar `GEMINI_API_KEY` e `GROQ_API_KEY` ao container no `daily.yml`; verificar rodando o daily pelo `workflow_dispatch`: verde, com as notícias mantidas, as descartadas e o modelo usado no log
+- [ ] 3.3 Sem chave de LLM (503) o `FactStage` pula a etapa para o site publicar; voltar a falhar quando a `ai-generate` depender dos fatos

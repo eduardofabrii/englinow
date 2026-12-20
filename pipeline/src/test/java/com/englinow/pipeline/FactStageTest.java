@@ -73,9 +73,17 @@ class FactStageTest {
     @Test
     void failsWhenEveryStoryFails() {
         var ai = mock(AiClient.class);
-        when(ai.facts(any())).thenThrow(new HttpServerErrorException(HttpStatus.SERVICE_UNAVAILABLE));
+        when(ai.facts(any())).thenThrow(new HttpServerErrorException(HttpStatus.BAD_GATEWAY));
 
         assertThatThrownBy(() -> new FactStage(ai).run(List.of(story("world", "G1", "Folha"), story("brazil", "G1", "Folha"))))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("todas as 2");
+    }
+
+    @Test
+    void withoutLlmKeyTheStageIsSkipped() {
+        var ai = mock(AiClient.class);
+        when(ai.facts(any())).thenThrow(new HttpServerErrorException(HttpStatus.SERVICE_UNAVAILABLE));
+
+        assertThat(new FactStage(ai).run(List.of(story("world", "G1", "Folha")))).isEmpty();
     }
 }
