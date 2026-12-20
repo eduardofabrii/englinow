@@ -1,1 +1,35 @@
-<router-outlet />
+<header class="top">
+  <div class="top-bar wrap">
+    @if (isNews()) {
+      <a class="back mobile" routerLink="/"><app-icon name="back" /> Hoje</a>
+    }
+    <a class="logo" [class.desktop]="isNews()" routerLink="/" aria-label="englinow, página inicial">engli<span>now</span></a>
+    <nav class="links desktop" aria-label="Principal">
+      <a routerLink="/" [class.on]="!isAbout()" [attr.aria-current]="isAbout() ? null : 'page'">Hoje</a>
+      <a routerLink="/sobre" [class.on]="isAbout()" [attr.aria-current]="isAbout() ? 'page' : null">Sobre</a>
+    </nav>
+    <app-level-picker />
+    @if (isNews()) {
+      <button type="button" class="share mobile" aria-label="Compartilhar" (click)="share()"><app-icon name="share" /></button>
+    }
+  </div>
+</header>
+
+<main [class.with-tabs]="!isNews()">
+  <router-outlet />
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span class="logo dark desktop">engli<span>now</span></span>
+    <p>Textos originais escritos por IA a partir dos fatos de vários veículos.</p>
+    <p>Projeto de estudo · 2026</p>
+  </div>
+</footer>
+
+@if (!isNews()) {
+  <nav class="tabs mobile" aria-label="Abas">
+    <a routerLink="/" [class.on]="!isAbout()" [attr.aria-current]="isAbout() ? null : 'page'"><app-icon name="today" />Hoje</a>
+    <a routerLink="/sobre" [class.on]="isAbout()" [attr.aria-current]="isAbout() ? 'page' : null"><app-icon name="about" />Sobre</a>
+  </nav>
+}
