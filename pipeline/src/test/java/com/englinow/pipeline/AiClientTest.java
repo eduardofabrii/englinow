@@ -55,4 +55,22 @@ class AiClientTest {
         assertThatThrownBy(() -> client.cluster(List.of(new SourceItem("A", "", "G1", "l", null, "G1")), 0.6))
                 .isInstanceOf(RestClientException.class);
     }
+
+    @Test
+    void factsSendsTheItemsAndReadsTheAnswer() {
+        var story = new Story("world", List.of(new SourceItem("T", "s", "G1", "l", null, "G1")));
+        server.expect(requestTo("http://ai/v1/facts"))
+                .andExpect(content().json("{\"items\":[{\"source\":\"G1\",\"title\":\"T\",\"summary\":\"s\"}]}"))
+                .andRespond(withSuccess("{\"facts\":[{\"text\":\"x\",\"sources\":[\"G1\"]}],\"category\":\"politics\",\"sensitive\":true,\"model\":\"m\",\"prompt_version\":\"v1\"}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.facts(story)).isEqualTo(new AiClient.Facts(List.of(new AiClient.Fact("x", List.of("G1"))), "politics", true, "m", "v1"));
+    }
+
+    @Test
+    void factsFailsWhenTheServiceFails() {
+        server.expect(requestTo("http://ai/v1/facts")).andRespond(withServerError());
+
+        assertThatThrownBy(() -> client.facts(new Story("world", List.of(new SourceItem("T", "", "G1", "l", null, "G1")))))
+                .isInstanceOf(RestClientException.class);
+    }
 }

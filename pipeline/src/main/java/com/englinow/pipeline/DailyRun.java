@@ -21,10 +21,13 @@ public class DailyRun implements CommandLineRunner {
     private final RssCollector collector;
     private final Ranker ranker;
     private final RankProperties rankProps;
+    private final FactStage factStage;
     private final AiClient ai;
     private final ContentExporter exporter;
 
-    public DailyRun(RssCollector collector, Ranker ranker, RankProperties rankProps, AiClient ai, ContentExporter exporter) {
+    public DailyRun(RssCollector collector, Ranker ranker, RankProperties rankProps, FactStage factStage, AiClient ai,
+                    ContentExporter exporter) {
+        this.factStage = factStage;
         this.collector = collector;
         this.ranker = ranker;
         this.rankProps = rankProps;
@@ -44,7 +47,9 @@ public class DailyRun implements CommandLineRunner {
                     s.items().stream().map(SourceItem::source).distinct().collect(Collectors.joining(", ")),
                     s.items().stream().map(SourceItem::title).limit(3).collect(Collectors.joining(" | ")));
         }
-        // shortcut: notícia fixa; as changes cluster/rank e ai-generate trocam pelos itens coletados
+        var kept = factStage.run(stories);
+        log.info("Corte B: {} de {} notícias mantidas", kept.size(), stories.size());
+        // shortcut: notícia fixa; a change ai-generate troca pelas notícias mantidas no corte B
 
         String title = "englinow is live";
         List<String> facts = List.of("The englinow website was published for the first time.",

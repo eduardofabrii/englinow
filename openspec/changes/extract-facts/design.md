@@ -25,7 +25,7 @@ Um `Agent` com `output_type` Pydantic (fatos, categoria entre as 5 do contrato e
 - Alternativa: chamar o SDK do Gemini direto. Perderia a validação com nova tentativa e a troca de provedor, que são os motivos da escolha do PydanticAI no projeto.
 
 ### D3. Prompt versionado em arquivo
-O prompt fica em `ai-service/prompts/extract_facts.v1.md`, com o texto do spike 01 mais as instruções de categoria e de tema sensível. Mudar o prompt é criar o `v2`, e a resposta leva o `prompt_version` para o log (e depois para o estado, na `orchestration`).
+O prompt fica em `ai-service/src/englinow_ai/prompts/extract_facts.v1.md` (dentro do pacote, para ir junto na imagem), com o texto do spike 01 mais as instruções de categoria e de tema sensível. Mudar o prompt é criar o `v2`, e a resposta leva o `prompt_version` para o log (e depois para o estado, na `orchestration`).
 
 ### D4. Validações que forçam nova tentativa
 Um validador de saída do PydanticAI pede nova tentativa (`ModelRetry`) quando:

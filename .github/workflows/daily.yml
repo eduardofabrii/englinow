@@ -37,7 +37,10 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Sobe o ai-service
-        run: docker run -d --name ai -p 8000:8000 englinow-ai
+        env: # secrets do repositório; sem nenhum, o /v1/facts responde 503 e o job fica vermelho
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: docker run -d --name ai -p 8000:8000 -e GEMINI_API_KEY -e GROQ_API_KEY englinow-ai
       - name: Espera o /health (120 s, o modelo carrega na subida)
         run: timeout 120 bash -c 'until curl -sf localhost:8000/health; do sleep 2; done'
 

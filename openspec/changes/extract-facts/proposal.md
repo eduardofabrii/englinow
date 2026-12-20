@@ -20,7 +20,7 @@ O ranking já escolhe as notícias do dia, mas cada uma ainda é só um monte de
 
 ## Impact
 
-- `ai-service`: dependência nova `pydantic-ai-slim[google,groq]`, endpoint novo, `openapi.json` atualizado e a pasta `ai-service/prompts/`.
+- `ai-service`: dependência nova `pydantic-ai-slim[google,groq]`, endpoint novo, `openapi.json` atualizado e a pasta de prompts do pacote.
 - `/pipeline`: cliente do endpoint novo, o corte B e o log das notícias mantidas.
 - `.github/workflows/daily.yml`: passa os secrets do LLM ao container. **Passo do dono:** criar o secret `GEMINI_API_KEY` em Settings → Secrets and variables → Actions.
 - Cota grátis do LLM: até 10 pedidos por dia (um por notícia do ranking), mais as novas tentativas.

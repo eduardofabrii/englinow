@@ -54,6 +54,14 @@ Sem chave, roda até o ranking. O relatório JSON fica em `out/` (no .gitignore)
 - Os 2 erros são lacunas da lista de categorias, não do método. Futebol (Mourinho e Endrick) caiu em `brazil`, porque não existe esporte. Um julgamento nos EUA (Mangione) caiu em `accidents`, porque não existe crime. Se isso se repetir, vale decidir se esporte e crime viram categorias.
 - Os grupos misturados continuam (turismo com bilheteria do Brasileirão, e acidentes em estados diferentes). Isso é um não-objetivo da cluster-rank.
 
+## Primeira execução no pipeline (2026-12-19 à noite, change extract-facts)
+
+- O `/v1/facts` (prompt `extract_facts.v1`, `gemini-3.5-flash-lite`) rodou sobre o top 10 do ranking real. O corte B manteve **7 de 10**, a mesma taxa do spike.
+- A categoria do LLM acertou as 3 que a similaridade errou (somalis → `world`, STF → `politics`, Raízen → `brazil`).
+- O grupo misturado do Natal foi descartado (0 confirmados), como deveria.
+- Houve um falso negativo: Medina (5 veículos) foi descartado porque o modelo não juntou "quarto título mundial" de veículos diferentes num fato só. É o mesmo tipo do caso Trump e Taiwan. Se repetir, vale um `extract_facts.v2` com um exemplo de junção.
+- Os grupos misturados continuam: Equador trouxe fatos do Peru e do Paraguai. Isso fica com a `ai-validate`.
+
 ## Pendente
 
 - Testar o filtro de grupo misturado (ou um corte de SIM mais alto só para acidentes e tempo).
