@@ -14,4 +14,4 @@
 ## 3. Conferência
 
 - [x] 3.1 Comparar lado a lado com o protótipo v2 no Figma (Home, Notícia B1, Sobre; celular e desktop) e corrigir as diferenças que não forem as listadas em Non-Goals
-- [ ] 3.2 Rodar o daily pelo `workflow_dispatch`; verificar que o site publicado usa o visual novo (depende do secret `GEMINI_API_KEY`: sem ele o daily falha antes de publicar)
+- [x] 3.2 Rodar o daily pelo `workflow_dispatch`; verificar que o site publicado usa o visual novo (depende do secret `GEMINI_API_KEY`: sem ele o daily falha antes de publicar)
